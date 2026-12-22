@@ -1,0 +1,40 @@
+# The version is not repeated here: setuptools reads it from realtimeregister/__init__.py,
+# so there is one place it can be wrong.
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "realtimeregister"
+dynamic = ["version"]
+description = "Python client for the Realtime Register API"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Realtime Register BV", email = "support@realtimeregister.com"}]
+keywords = ["realtimeregister", "domains", "dns", "ssl", "api-client"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.11",
+    "urllib3>=2.7",
+    "typing-extensions>=4",
+]
+
+[project.urls]
+Homepage = "https://realtimeregister.com"
+Repository = "https://github.com/realtimeregister/realtimeregister-sdk-python"
+
+[tool.setuptools.dynamic]
+version = {attr = "realtimeregister.__version__"}
+
+[tool.setuptools.packages.find]
+include = ["realtimeregister*"]
+exclude = ["realtimeregister.test*"]
+
+[tool.setuptools.package-data]
+realtimeregister = ["py.typed"]

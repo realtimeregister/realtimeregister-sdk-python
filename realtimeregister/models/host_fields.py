@@ -1,0 +1,20 @@
+# coding: utf-8
+
+"""Realtime Register api client, for version 2.18.0 of the api."""
+
+
+from __future__ import annotations
+
+from typing import Dict, Literal, Union
+
+from realtimeregister.filters import FieldText
+
+HostFields = Union[Literal["host_name", "created_date", "updated_date", "addresses"], FieldText]
+"""What a `fields` selection of `Host` can name, as its attributes are named. A name only known as text goes in a `FieldText`, as the api spells it."""
+
+WIRE_NAMES: Dict[str, str] = {
+    "host_name": "hostName",
+    "created_date": "createdDate",
+    "updated_date": "updatedDate",
+    "addresses": "addresses",
+}

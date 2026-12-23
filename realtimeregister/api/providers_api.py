@@ -1,4 +1,4 @@
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 import warnings
@@ -3276,6 +3276,7 @@ class ProvidersApi:
         | loginName                        | String              | ✓        |
         | sendWdrpNotifications            | Boolean             | ✓        |
         | sendErrpNotifications            | Boolean             | ✓        |
+        | showRdapReseller                 | Boolean             | ✓        |
         | ianaId                           | Integer             | ✓        |
         | registrarIdentifier              | String              | ✓        |
         | registrarSignature               | String              | ✓        |
@@ -3441,6 +3442,7 @@ class ProvidersApi:
         | loginName                        | String              | ✓        |
         | sendWdrpNotifications            | Boolean             | ✓        |
         | sendErrpNotifications            | Boolean             | ✓        |
+        | showRdapReseller                 | Boolean             | ✓        |
         | ianaId                           | Integer             | ✓        |
         | registrarIdentifier              | String              | ✓        |
         | registrarSignature               | String              | ✓        |

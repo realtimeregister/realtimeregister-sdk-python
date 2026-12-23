@@ -2,10 +2,10 @@
 
 # flake8: noqa
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 # Define package exports
 __all__ = [
@@ -584,6 +584,7 @@ __all__ = [
     "ValidateContactNotification",
     "ValidateContactNotificationPayload",
     "ValidateContactProcess",
+    "ValidateContactVerificationCommand",
     "ValidationCategoriesList",
     "ValidationCategory",
     "ValidationCategoryFields",
@@ -1171,6 +1172,7 @@ from realtimeregister.models.validate_contact_command import ValidateContactComm
 from realtimeregister.models.validate_contact_notification import ValidateContactNotification as ValidateContactNotification
 from realtimeregister.models.validate_contact_notification_payload import ValidateContactNotificationPayload as ValidateContactNotificationPayload
 from realtimeregister.models.validate_contact_process import ValidateContactProcess as ValidateContactProcess
+from realtimeregister.models.validate_contact_verification_command import ValidateContactVerificationCommand as ValidateContactVerificationCommand
 from realtimeregister.models.validation_categories_list import ValidationCategoriesList as ValidationCategoriesList
 from realtimeregister.models.validation_category import ValidationCategory as ValidationCategory
 from realtimeregister.models.validation_category_fields import ValidationCategoryFields as ValidationCategoryFields

@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ class ContactInfo(BaseModel):
     internationalized_postal_info: Optional[ContactInfo] = Field(default=None, description="The internationalized postal info, when the contact itself is localized", validation_alias="internationalizedPostalInfo", serialization_alias="internationalizedPostalInfo")
     status: Optional[List[ContactStatus]] = Field(default=None, description="The status of the contact")
     id: StrictStr = Field(description="Registry contact id")
-    authcode: StrictStr = Field(description="Registry contact auth code")
+    authcode: Optional[StrictStr] = Field(default=None, description="Registry contact auth code, when the registry has one")
     registrar: Optional[StrictStr] = Field(default=None, description="Registrar of contact")
     __properties: ClassVar[List[str]] = ["organization", "name", "addressLine", "postalCode", "city", "state", "country", "email", "voice", "fax", "properties", "postalInfoType", "internationalizedPostalInfo", "status", "id", "authcode", "registrar"]
 

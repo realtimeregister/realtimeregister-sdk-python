@@ -531,6 +531,7 @@ realtimeregister/models/validate_contact_command.py
 realtimeregister/models/validate_contact_notification.py
 realtimeregister/models/validate_contact_notification_payload.py
 realtimeregister/models/validate_contact_process.py
+realtimeregister/models/validate_contact_verification_command.py
 realtimeregister/models/validation_categories_list.py
 realtimeregister/models/validation_category.py
 realtimeregister/models/validation_category_fields.py

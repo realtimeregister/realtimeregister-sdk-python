@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations

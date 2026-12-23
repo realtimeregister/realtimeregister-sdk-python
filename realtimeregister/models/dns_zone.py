@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -37,12 +37,12 @@ class DnsZone(BaseModel):
     key_data: Optional[List[KeyData]] = Field(default=None, description="DNSSEC key data for the zone", validation_alias="keyData", serialization_alias="keyData")
     dnssec: StrictBool = Field(description="Whether or not the zone is signed with DNSSEC")
     managed: StrictBool = Field(description="Whether or not the zone is managed through the domain")
-    host_master: StrictStr = Field(description="The email address of the hostmaster", validation_alias="hostMaster", serialization_alias="hostMaster")
-    refresh: StrictInt = Field(description="The time when the slave will try to refresh the zone from the master, in seconds")
-    retry: StrictInt = Field(description="The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds")
-    expire: StrictInt = Field(description="Indicates when the zone data is no longer authoritative, in seconds")
-    ttl: StrictInt = Field(description="The duration that the record may be cached, in seconds")
-    default_records: List[DnsRecord] = Field(description="The default DNS records of the zone", validation_alias="defaultRecords", serialization_alias="defaultRecords")
+    host_master: Optional[StrictStr] = Field(default=None, description="The email address of the hostmaster, absent on a zone with a master when records have not yet been synced", validation_alias="hostMaster", serialization_alias="hostMaster")
+    refresh: Optional[StrictInt] = Field(default=None, description="The time when the slave will try to refresh the zone from the master, in seconds, absent on a zone with a master when records have not yet been synced")
+    retry: Optional[StrictInt] = Field(default=None, description="The time between retries if the slave (secondary) fails to contact the master when refresh has expired, in seconds, absent on a zone with a master when records have not yet been synced")
+    expire: Optional[StrictInt] = Field(default=None, description="Indicates when the zone data is no longer authoritative, in seconds, absent on a zone with a master when records have not yet been synced")
+    ttl: Optional[StrictInt] = Field(default=None, description="The duration that the record may be cached, in seconds, absent on a zone with a master when records have not yet been synced")
+    default_records: Optional[List[DnsRecord]] = Field(default=None, description="The default DNS records of the zone, absent on a zone with a master when records have not yet been synced", validation_alias="defaultRecords", serialization_alias="defaultRecords")
     records: Optional[List[DnsRecord]] = Field(default=None, description="The DNS records of the zone")
     __properties: ClassVar[List[str]] = ["id", "createdDate", "updatedDate", "deletionDate", "customer", "name", "service", "template", "master", "ns", "keyData", "dnssec", "managed", "hostMaster", "refresh", "retry", "expire", "ttl", "defaultRecords", "records"]
 

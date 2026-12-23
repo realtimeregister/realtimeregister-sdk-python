@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -27,6 +27,7 @@ class SparseRegistryAccount(BaseModel):
     login_name: Optional[StrictStr] = Field(default=None, description="The login name to the registry", validation_alias="loginName", serialization_alias="loginName")
     send_wdrp_notifications: Optional[StrictBool] = Field(default=None, description="Whether or not WDRP or equivalent notifications are enabled", validation_alias="sendWdrpNotifications", serialization_alias="sendWdrpNotifications")
     send_errp_notifications: Optional[StrictBool] = Field(default=None, description="Whether or not ERRP or equivalent notifications are enabled", validation_alias="sendErrpNotifications", serialization_alias="sendErrpNotifications")
+    show_rdap_reseller: Optional[StrictBool] = Field(default=None, description="Whether or not the reseller is shown in RDAP responses", validation_alias="showRdapReseller", serialization_alias="showRdapReseller")
     tlds: Optional[List[StrictStr]] = Field(default=None, description="The TLDs activated on this account")
     iana_id: Optional[StrictInt] = Field(default=None, description="IANA ID of the registrar, only for gTLD registries", validation_alias="ianaId", serialization_alias="ianaId")
     registrar_identifier: Optional[StrictStr] = Field(default=None, description="Identifier of the registrar at the registry, when different from the loginName", validation_alias="registrarIdentifier", serialization_alias="registrarIdentifier")
@@ -38,7 +39,7 @@ class SparseRegistryAccount(BaseModel):
     allow_designated_agent: Optional[ApprovalType] = Field(default=None, description="The allowed usage of designated agent", validation_alias="allowDesignatedAgent", serialization_alias="allowDesignatedAgent")
     owner: Optional[Annotated[str, Field(min_length=3, strict=True, max_length=40)]] = Field(default=None, description="The customer handle")
     registry: Optional[StrictStr] = Field(default=None, description="The registry")
-    __properties: ClassVar[List[str]] = ["name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "tlds", "ianaId", "registrarIdentifier", "registrarSignature", "renamedHostDomain", "validationCategory", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"]
+    __properties: ClassVar[List[str]] = ["name", "loginName", "sendWdrpNotifications", "sendErrpNotifications", "showRdapReseller", "tlds", "ianaId", "registrarIdentifier", "registrarSignature", "renamedHostDomain", "validationCategory", "registrantChangeApprovalRequired", "registrantChangeTransferLock", "allowDesignatedAgent", "owner", "registry"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,6 +97,7 @@ class SparseRegistryAccount(BaseModel):
             "loginName": obj.get("loginName"),
             "sendWdrpNotifications": obj.get("sendWdrpNotifications"),
             "sendErrpNotifications": obj.get("sendErrpNotifications"),
+            "showRdapReseller": obj.get("showRdapReseller"),
             "tlds": obj.get("tlds"),
             "ianaId": obj.get("ianaId"),
             "registrarIdentifier": obj.get("registrarIdentifier"),

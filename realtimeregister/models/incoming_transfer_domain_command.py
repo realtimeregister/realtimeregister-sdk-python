@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ class IncomingTransferDomainCommand(BaseModel):
     key_data: Optional[List[KeyData]] = Field(default=None, description="DNSSEC key data * When specified with values, the DNSSEC records will be changed during the transfer to the specified list * When specified as empty list, the DNSSEC records will be removed during the transfer * When not specified, the DNSSEC records will not be changed during the transfer ", validation_alias="keyData", serialization_alias="keyData")
     zone: Optional[CommandZone] = Field(default=None, description="DNS template to use for the domain name, transform an existing zone of the specified service into a managed zone or creates a new managed zone if not found. Vanity name servers can be specified on the \"ns\" field.")
     authcode: Optional[Annotated[str, Field(strict=True, max_length=64)]] = Field(default=None, description="The current auth code for the domain name")
-    period: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The period to add to the domain during the transfer in months, defaults to the minimum period allowed by the registry")
+    period: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The period to add to the domain during the transfer in months, defaults to the minimum period allowed by the registry")
     auto_renew: Optional[StrictBool] = Field(default=None, description="If set to False, the domain will not be auto renewed upon expiration, defaults to True", validation_alias="autoRenew", serialization_alias="autoRenew")
     privacy_protect: Optional[StrictBool] = Field(default=None, description="If set to True, privacy protect will be enabled, defaults to the 'Privacy Protect' setting in your account", validation_alias="privacyProtect", serialization_alias="privacyProtect")
     designated_agent: Optional[ApprovalType] = Field(default=None, description="Indicates for whom you are acting as a designated agent. If a registry does not allow you to be designated agent or interaction with the registrant is still required this parameter is silently ignored. You cannot act as designated agent for the old registrant until the domain is in your account. To use this field with any other value then \"NONE\" the requesting user must have the `DESIGNATED_AGENT` permission.", validation_alias="designatedAgent", serialization_alias="designatedAgent")

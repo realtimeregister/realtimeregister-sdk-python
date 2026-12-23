@@ -1,13 +1,13 @@
 # realtimeregister
 
 The Python client for the [Realtime Register API](https://realtimeregister.com/docs/api/), for
-version 2.18.0 of the api. It is synchronous, typed (`py.typed`) and needs Python 3.10 or
+version 2.18.1 of the api. It is synchronous, typed (`py.typed`) and needs Python 3.10 or
 newer.
 
 ## Installation
 
 > **Beta.** This is a 0.x version: its surface can still change from one minor version to the
-> next. Pin the minor: `realtimeregister~=0.1.0` takes patch releases only.
+> next. Pin the minor: `realtimeregister~=0.1.1` takes patch releases only.
 
 From [PyPI](https://pypi.org/project/realtimeregister/):
 

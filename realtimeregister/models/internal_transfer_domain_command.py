@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ class InternalTransferDomainCommand(BaseModel):
     key_data: Optional[List[DomainCommandKeyData]] = Field(default=None, validation_alias="keyData", serialization_alias="keyData")
     zone: Optional[CommandZone] = None
     authcode: Optional[StrictStr] = None
-    period: Optional[Annotated[int, Field(strict=True, ge=1)]] = Field(default=None, description="The registration period in months, validation is TLD specific")
+    period: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The registration period in months, validation is TLD specific")
     auto_renew: Optional[StrictBool] = Field(default=None, validation_alias="autoRenew", serialization_alias="autoRenew")
     privacy_protect: Optional[StrictBool] = Field(default=None, validation_alias="privacyProtect", serialization_alias="privacyProtect")
     designated_agent: Optional[ApprovalType] = Field(default=None, validation_alias="designatedAgent", serialization_alias="designatedAgent")

@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -9,7 +9,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -19,7 +19,7 @@ class UpdateContactRegistryPropertiesCommand(BaseModel):
     """
     Command to update registry-specific properties of a contact.
     """ # noqa: E501
-    properties: Dict[str, StrictStr] = Field(description="Contact registry properties, map of property name and property value")
+    properties: Optional[Dict[str, StrictStr]] = Field(default=None, description="Contact registry properties, map of property name and property value. Existing properties that are not in the map are removed, all of them when it is empty or omitted")
     __properties: ClassVar[List[str]] = ["properties"]
 
     model_config = ConfigDict(

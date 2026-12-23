@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 # Offset paging over this api's uniform listings. Every listing answers
 # `{pagination: {total, offset, limit}, entities: [...]}` behind the same offset/limit

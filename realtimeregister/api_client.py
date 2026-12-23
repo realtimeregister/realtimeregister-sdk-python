@@ -1,4 +1,4 @@
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 
@@ -282,7 +282,7 @@ class ApiClient:
         # every client of the process unless the caller hands the same one to each
         self.cache = cache if cache is not None else InMemoryCache()
         # Set default User-Agent.
-        self.user_agent = 'rtr-python/0.1.0'
+        self.user_agent = 'rtr-python/0.1.1'
         self.client_side_validation = configuration.client_side_validation
 
     def __enter__(self):

@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -11,6 +11,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from realtimeregister.models.validate_contact_verification_command import ValidateContactVerificationCommand
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -21,7 +22,8 @@ class ValidateContactCommand(BaseModel):
     Command to validate a contact.
     """ # noqa: E501
     categories: Optional[Annotated[List[StrictStr], Field(max_length=255)]] = Field(default=None, description="List of categories to validate, may be omitted when verifications are given")
-    __properties: ClassVar[List[str]] = ["categories"]
+    verifications: Optional[List[ValidateContactVerificationCommand]] = Field(default=None, description="List of verifications to request, may be omitted when categories are given")
+    __properties: ClassVar[List[str]] = ["categories", "verifications"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -64,6 +66,12 @@ class ValidateContactCommand(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in verifications (list)
+        _items = []
+        if self.verifications:
+            for _item_verifications in self.verifications:
+                _items.append(_item_verifications.to_dict() if _item_verifications is not None else None)
+            _dict['verifications'] = _items
         return _dict
 
     @classmethod
@@ -82,7 +90,8 @@ class ValidateContactCommand(BaseModel):
             obj = tolerance.sent_fields(cls, obj)
 
         _obj = cls.model_validate({
-            "categories": obj.get("categories")
+            "categories": obj.get("categories"),
+            "verifications": [ValidateContactVerificationCommand.from_dict(_item) for _item in obj["verifications"]] if obj.get("verifications") is not None else None
         })
         return _obj
 

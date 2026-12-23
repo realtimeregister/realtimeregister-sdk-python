@@ -1,7 +1,7 @@
 # coding: utf-8
 
 # flake8: noqa
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 # import models into model package
 from realtimeregister.models.abuse_domain_notification import AbuseDomainNotification
@@ -513,6 +513,7 @@ from realtimeregister.models.validate_contact_command import ValidateContactComm
 from realtimeregister.models.validate_contact_notification import ValidateContactNotification
 from realtimeregister.models.validate_contact_notification_payload import ValidateContactNotificationPayload
 from realtimeregister.models.validate_contact_process import ValidateContactProcess
+from realtimeregister.models.validate_contact_verification_command import ValidateContactVerificationCommand
 from realtimeregister.models.validation_categories_list import ValidationCategoriesList
 from realtimeregister.models.validation_category import ValidationCategory
 from realtimeregister.models.validation_category_fields import ValidationCategoryFields

@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -40,6 +40,8 @@ class RegistryAccountFilter:
     """`sendWdrpNotifications`, a boolean. The listing can also order by it."""
     send_errp_notifications: ClassVar[BooleanField[RegistryAccountCondition]] = BooleanField("sendErrpNotifications", RegistryAccountCondition)
     """`sendErrpNotifications`, a boolean. The listing can also order by it."""
+    show_rdap_reseller: ClassVar[BooleanField[RegistryAccountCondition]] = BooleanField("showRdapReseller", RegistryAccountCondition)
+    """`showRdapReseller`, a boolean. The listing can also order by it."""
     iana_id: ClassVar[NumberField[int, RegistryAccountCondition]] = NumberField("ianaId", RegistryAccountCondition)
     """`ianaId`, an integer. The listing can also order by it."""
     registrar_identifier: ClassVar[TextField[RegistryAccountCondition]] = TextField("registrarIdentifier", RegistryAccountCondition)

@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""Realtime Register api client, for version 2.18.0 of the api."""
+"""Realtime Register api client, for version 2.18.1 of the api."""
 
 
 from __future__ import annotations
@@ -8,8 +8,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from pydantic import ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from realtimeregister.models.srs_error import SrsError
 from typing import Optional, Set
 from typing_extensions import Self
@@ -22,7 +22,8 @@ class ObjectExists(SrsError):
     """ # noqa: E501
     object_type: StrictStr = Field(description="The type of object that already exist", validation_alias="objectType", serialization_alias="objectType")
     identifier: StrictStr = Field(description="The identifier of the object that already exist")
-    __properties: ClassVar[List[str]] = ["type", "message", "objectType", "identifier"]
+    process_id: Optional[StrictInt] = Field(default=None, description="The id of the conflicting process, when the existing object is a process of the same customer", validation_alias="processId", serialization_alias="processId")
+    __properties: ClassVar[List[str]] = ["type", "message", "objectType", "identifier", "processId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -79,7 +80,8 @@ class ObjectExists(SrsError):
             "type": obj.get("type"),
             "message": obj.get("message"),
             "objectType": obj.get("objectType"),
-            "identifier": obj.get("identifier")
+            "identifier": obj.get("identifier"),
+            "processId": obj.get("processId")
         }))
         return _obj
 
